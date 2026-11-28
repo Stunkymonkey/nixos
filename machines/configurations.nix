@@ -16,6 +16,7 @@ let
     "claude-code"
     "crush"
     "discord"
+    "discord-unwrapped"
     "joypixels"
     "mpv-convert-script"
     "nvidia-kernel-modules"
