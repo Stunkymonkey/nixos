@@ -18,9 +18,6 @@ in
     "git/password" = {
       owner = config.users.users.forgejo.name;
     };
-    "nextcloud/password" = {
-      owner = config.users.users.nextcloud.name;
-    };
     "nextcloud-exporter/password" = {
       owner = config.users.users.nextcloud-exporter.name;
     };
@@ -80,7 +77,6 @@ in
     # self-hosted cloud
     nextcloud = {
       enable = true;
-      passwordFile = secrets."nextcloud/password".path;
       exporterPasswordFile = secrets."nextcloud-exporter/password".path;
     };
     # document management system

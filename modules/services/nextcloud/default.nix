@@ -30,15 +30,6 @@ in
       example = "US";
       description = "country codes for automatic phone-number ";
     };
-    passwordFile = lib.mkOption {
-      type = lib.types.path;
-      example = "/var/lib/nextcloud/password.txt";
-      description = ''
-        Path to a file containing the admin's password, must be readable by
-        'nextcloud' user.
-      '';
-    };
-
     exporterPasswordFile = lib.mkOption {
       type = lib.types.path;
       example = "/var/lib/nextcloud/password.txt";
@@ -62,9 +53,6 @@ in
           overwriteprotocol = "https"; # nginx only allows SSL
         };
         config = {
-          adminuser = cfg.admin;
-          adminpassFile = cfg.passwordFile;
-
           dbtype = "sqlite";
           #dbtype = "pgsql";
           #dbhost = "/run/postgresql";
