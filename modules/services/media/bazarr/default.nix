@@ -3,7 +3,7 @@
 let
   cfg = config.my.services.bazarr;
   inherit (config.networking) domain;
-  port = config.services.bazarr.listenPort;
+  port = config.services.bazarr.settings.general.port;
 in
 {
   options.my.services.bazarr = {
