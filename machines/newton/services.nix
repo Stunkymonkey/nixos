@@ -31,7 +31,8 @@ in
     "grafana/secret_key" = {
       owner = config.users.users.grafana.name;
     };
-    "matrix-bot/password" = { };
+    "matrix-bot/token" = { };
+    "matrix-bot/webhook-secret" = { };
   };
 
   # List services that you want to enable:
@@ -129,7 +130,8 @@ in
     };
     matrix-bot = {
       enable = true;
-      passwordFile = secrets."matrix-bot/password".path;
+      tokenFile = secrets."matrix-bot/token".path;
+      secretFile = secrets."matrix-bot/webhook-secret".path;
     };
     grafana = {
       enable = true;

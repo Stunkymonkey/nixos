@@ -15,12 +15,6 @@
     {
       name = "default";
       email_configs = [ { to = "server@buehler.rocks"; } ];
-      webhook_configs = [
-        {
-          url = "http://localhost:4050/alert";
-          send_resolved = true;
-        }
-      ];
     }
   ];
 }

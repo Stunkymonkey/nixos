@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.my.services.matrix-bot;
+  inherit (config.networking) domain;
 in
 {
   options.my.services.matrix-bot = {
@@ -16,13 +17,20 @@ in
       example = "@bot:matrix.org";
       default = "@stunkymonkey-bot:matrix.org";
     };
-    passwordFile = lib.mkOption {
+    homeserverUrl = lib.mkOption {
+      type = lib.types.str;
+      description = "URL of the Matrix homeserver.";
+      default = "https://matrix.org";
+    };
+    tokenFile = lib.mkOption {
       type = lib.types.path;
-      description = ''
-        Password for the bot.
-        format: MX_TOKEN=<token>
-      '';
-      example = "/run/secrets/password";
+      description = "File containing the plain Matrix access token of the bot.";
+      example = "/run/secrets/token";
+    };
+    secretFile = lib.mkOption {
+      type = lib.types.path;
+      description = "File containing the shared secret for the Alertmanager webhook.";
+      example = "/run/secrets/webhook-secret";
     };
     roomId = lib.mkOption {
       type = lib.types.str;
@@ -30,31 +38,39 @@ in
       example = "!abcdefghijklmnopqr:matrix.org";
       default = "!ZWnKiKLuQNBkBGMPCl:matrix.org";
     };
+    port = lib.mkOption {
+      type = lib.types.port;
+      description = "Port the webhook listens on.";
+      default = 4050;
+    };
+    receiver = lib.mkOption {
+      type = lib.types.str;
+      description = "Alertmanager receiver that is forwarded to the room.";
+      default = "default";
+    };
   };
 
   config = lib.mkIf cfg.enable {
-    systemd.services.matrix-hook = {
-      description = "Matrix Hook";
-      after = [ "network.target" ];
-      wantedBy = [ "multi-user.target" ];
-      environment = {
-        HTTP_ADDRESS = "[::1]";
-        HTTP_PORT = "4050";
-        MX_HOMESERVER = "https://matrix.org";
-        MX_ID = cfg.username;
-        MX_ROOMID = cfg.roomId;
-        MX_MSG_TEMPLATE = "${pkgs.matrix-hook}/message.html.tmpl";
-      };
-      serviceConfig = {
-        EnvironmentFile = [ cfg.passwordFile ];
-        Type = "simple";
-        ExecStart = lib.getExe pkgs.matrix-hook;
-        Restart = "always";
-        RestartSec = "10";
-        DynamicUser = true;
-        User = "matrix-hook";
-        Group = "matrix-hook";
-      };
+    services.matrix-alertmanager = {
+      enable = true;
+      package = pkgs.matrix-alertmanager.overrideAttrs (oldAttrs: {
+        patches = oldAttrs.patches or [ ] ++ [ ./matrix-alertmanager-linkfix.patch ];
+      });
+      inherit (cfg) port tokenFile secretFile;
+      inherit (cfg) homeserverUrl;
+      matrixUser = cfg.username;
+      matrixRooms = [
+        {
+          receivers = [ cfg.receiver ];
+          inherit (cfg) roomId;
+        }
+      ];
     };
+
+    systemd.services.matrix-alertmanager.environment.ALERT_LINKS = lib.concatStringsSep "|" [
+      "📈 Grafana:{annotations.grafana}"
+      "🔥 Prometheus:{generatorURL}"
+      "🔕 Silence:https://alerts.${domain}/#/silences/new?filter={labels.alertname}"
+    ];
   };
 }
