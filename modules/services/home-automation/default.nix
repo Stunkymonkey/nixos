@@ -8,6 +8,8 @@
 let
   cfg = config.my.services.home-automation;
   inherit (config.networking) domain;
+  # home-assistant default frontend port (no longer configurable via YAML)
+  port = 8123;
 in
 {
   options.my.services.home-automation = {
@@ -91,7 +93,7 @@ in
             unit_system = "metric";
             time_zone = cfg.timezone;
             external_url = "https://automation.${domain}";
-            internal_url = "http://localhost:${toString config.services.home-assistant.config.http.server_port}";
+            internal_url = "http://localhost:${toString port}";
           };
           http = {
             use_x_forwarded_for = true;
@@ -123,7 +125,7 @@ in
           metrics_path = "/api/prometheus";
           static_configs = [
             {
-              targets = [ "localhost:${toString config.services.home-assistant.config.http.server_port}" ];
+              targets = [ "localhost:${toString port}" ];
               labels = {
                 instance = config.networking.hostName;
               };
@@ -158,7 +160,7 @@ in
     my.services.webserver.virtualHosts = [
       {
         subdomain = "automation";
-        port = config.services.home-assistant.config.http.server_port;
+        inherit port;
       }
       {
         subdomain = "esphome";
