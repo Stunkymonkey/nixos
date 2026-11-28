@@ -14,15 +14,9 @@
       };
       efi.canTouchEfiVariables = true;
     };
-    initrd = {
-      systemd = {
-        enable = true; # for a nice password prompt
-        settings.Manager = {
-          # remove default 90 seconds timeout
-          DefaultDeviceTimeoutSec = "infinity";
-        };
-      };
-      verbose = false;
+    initrd.systemd.settings.Manager = {
+      # remove default 90 seconds timeout
+      DefaultDeviceTimeoutSec = "infinity";
     };
     # Enable "Silent boot"
     consoleLogLevel = 3;

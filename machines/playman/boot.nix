@@ -9,9 +9,5 @@ _: {
       };
       efi.canTouchEfiVariables = true;
     };
-    initrd = {
-      systemd.enable = true; # for a nice password prompt
-      verbose = false;
-    };
   };
 }
