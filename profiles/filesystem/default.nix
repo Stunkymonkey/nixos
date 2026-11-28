@@ -17,8 +17,8 @@ in
       davfs2
       exfat
       fuse3
+      go-mtpfs
       hfsprogs
-      mtpfs
       nfs-utils
       ntfs3g
       sshfs
