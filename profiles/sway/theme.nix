@@ -14,8 +14,6 @@ in
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-      gtk-engine-murrine
-      gtk_engines
       gsettings-desktop-schemas
       lxappearance
       qgnomeplatform
