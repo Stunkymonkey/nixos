@@ -17,7 +17,7 @@ in
       enable = true;
       nssmdns4 = true;
       nssmdns6 = true;
-      publish = {
+      settings.publish = {
         enable = true;
         addresses = true;
         workstation = true;
