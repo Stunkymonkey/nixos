@@ -27,6 +27,7 @@
     bluetooth.enable = true;
     debug.enable = true;
     drive-monitor.enable = true;
+    fingerprint.enable = true;
     firmware = {
       enable = true;
       cpuFlavor = "amd";
