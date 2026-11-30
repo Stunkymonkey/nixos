@@ -101,7 +101,7 @@ in
       };
       BlackboxConfigurationReloadFailure = {
         condition = "blackbox_exporter_config_last_reload_successful != 1";
-        description = "Blackbox configuration reload failure\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+        description = "Blackbox exporter on {{ $labels.instance }} failed to reload its configuration";
         time = "0m";
         labels = {
           severity = "warning";
@@ -109,20 +109,21 @@ in
       };
       BlackboxSlowProbe = {
         condition = "avg_over_time(probe_duration_seconds[1m]) > 2";
-        description = "Blackbox probe took more than 2s to complete\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+        description = ''Blackbox probe of {{ $labels.instance }} took {{ $value | printf "%.2f" }}s (> 2s)'';
         time = "1m";
         labels = {
           severity = "warning";
         };
       };
       BlackboxProbeHttpFailure = {
-        condition = "probe_http_status_code <= 199 OR probe_http_status_code >= 400";
-        description = "HTTP status code is not 200-399\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+        # status code 0 means no response at all, which is covered by BlackboxProbeFailed
+        condition = "probe_http_status_code > 0 AND (probe_http_status_code <= 199 OR probe_http_status_code >= 400)";
+        description = "{{ $labels.instance }} returned HTTP status {{ $value }}";
         time = "1m";
       };
       BlackboxSslCertificateWillExpireSoon = {
         condition = "3 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) < 20";
-        description = "SSL certificate expires in less than 20 days\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+        description = "SSL certificate of {{ $labels.instance }} expires in {{ $value }} days";
         time = "0m";
         labels = {
           severity = "warning";
@@ -130,7 +131,7 @@ in
       };
       BlackboxSslCertificateWillExpireShortly = {
         condition = "0 <= round((last_over_time(probe_ssl_earliest_cert_expiry[10m]) - time()) / 86400, 0.1) < 3";
-        description = "SSL certificate expires in less than 3 days\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+        description = "SSL certificate of {{ $labels.instance }} expires in {{ $value }} days";
         time = "0m";
         labels = {
           severity = "critical";
@@ -138,7 +139,7 @@ in
       };
       BlackboxProbeSlowHttp = {
         condition = "avg_over_time(probe_http_duration_seconds[1m]) > 2";
-        description = "HTTP request took more than 2s\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+        description = ''HTTP request to {{ $labels.instance }} took {{ $value | printf "%.2f" }}s (> 2s)'';
         time = "1m";
         labels = {
           severity = "warning";
@@ -146,7 +147,7 @@ in
       };
       BlackboxProbeSlowPing = {
         condition = "avg_over_time(probe_icmp_duration_seconds[1m]) > 1";
-        description = "Blackbox ping took more than 1s\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+        description = ''Ping to {{ $labels.instance }} took {{ $value | printf "%.2f" }}s (> 1s)'';
         time = "1m";
         labels = {
           severity = "warning";

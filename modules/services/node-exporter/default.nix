@@ -126,40 +126,40 @@ in
       };
       disk_unusual_read = {
         condition = "sum by (instance) (rate(node_disk_read_bytes_total[2m])) / 1024 / 1024 > 50";
-        description = ''Disk is probably reading too much data (> 50 MB/s)\n  VALUE = {{ $value }}'';
+        description = ''{{ $labels.instance }}: disks are reading {{ $value | printf "%.0f" }} MB/s (> 50 MB/s)'';
       };
       disk_unusual_write = {
         condition = "sum by (instance) (rate(node_disk_written_bytes_total[2m])) / 1024 / 1024 > 50";
-        description = ''Disk is probably writing too much data (> 50 MB/s)\n  VALUE = {{ $value }}'';
+        description = ''{{ $labels.instance }}: disks are writing {{ $value | printf "%.0f" }} MB/s (> 50 MB/s)'';
       };
       # memory
       ram_almost_full = {
         condition = "node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes * 100 < 10";
         time = "1h";
-        description = ''Node memory is filling up (< 10% left)\n  VALUE = {{ $value }}'';
+        description = ''{{ $labels.instance }}: only {{ $value | printf "%.1f" }}% of memory available (< 10%)'';
       };
       load_high = {
         condition = ''100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80'';
         time = "0m";
-        description = ''CPU load is > 80%\n  VALUE = {{ $value }}'';
+        description = ''{{ $labels.instance }}: CPU load is {{ $value | printf "%.0f" }}% (> 80%)'';
       };
       swap_is_filling = {
         condition = "(1 - (node_memory_SwapFree_bytes / node_memory_SwapTotal_bytes)) * 100 > 80";
-        description = "{{ $labels.instance }} is using {{$value}} (>80%) of its swap space";
+        description = ''{{ $labels.instance }}: using {{ $value | printf "%.0f" }}% of its swap space (> 80%)'';
       };
       oom_kill_detected = {
         condition = "increase(node_vmstat_oom_kill[1m]) > 0";
-        description = ''OOM kill detected\n  VALUE = {{ $value }}'';
+        description = ''{{ $labels.instance }}: {{ $value | printf "%.0f" }} OOM kill(s) in the last minute'';
         time = "0m";
       };
       # network
       network_unusual_throughput_in = {
         condition = "sum by (instance) (rate(node_network_receive_bytes_total[2m])) / 1024 / 1024 > 100";
-        description = ''Host network interfaces are probably receiving too much data (> 100 MB/s)\n  VALUE = {{ $value }}'';
+        description = ''{{ $labels.instance }}: network is receiving {{ $value | printf "%.0f" }} MB/s (> 100 MB/s)'';
       };
       network_unusual_throughput_out = {
         condition = "sum by (instance) (rate(node_network_transmit_bytes_total[2m])) / 1024 / 1024 > 100";
-        description = ''Host network interfaces are probably sending too much data (> 100 MB/s)\n  VALUE = {{ $value }}'';
+        description = ''{{ $labels.instance }}: network is sending {{ $value | printf "%.0f" }} MB/s (> 100 MB/s)'';
       };
       # uptime
       reboot = {
@@ -179,7 +179,7 @@ in
       # time
       clock_not_synchronising = {
         condition = "min_over_time(node_timex_sync_status[1m]) == 0 and node_timex_maxerror_seconds >= 16";
-        description = ''Clock not synchronising.\n  VALUE = {{ $value }}'';
+        description = "{{ $labels.instance }}: clock is not synchronising";
       };
     };
   };
