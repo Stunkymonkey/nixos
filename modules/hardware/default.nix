@@ -7,6 +7,7 @@
     ./bluetooth
     ./debug
     ./drive-monitor
+    ./fingerprint
     ./firmware
     ./graphics
     ./id-card
