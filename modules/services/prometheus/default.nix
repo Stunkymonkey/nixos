@@ -44,7 +44,7 @@ in
               description = ''
                 Prometheus alert message.
               '';
-              example = "Prometheus encountered value {{ $value }} with {{ $labels }}";
+              example = "{{ $labels.instance }}: Prometheus encountered value {{ $value }}";
             };
             labels = lib.mkOption {
               type = lib.types.nullOr (lib.types.attrsOf lib.types.str);
@@ -173,18 +173,18 @@ in
 
         prometheus_not_connected_to_alertmanager = {
           condition = "prometheus_notifications_alertmanagers_discovered < 1";
-          description = "Prometheus cannot connect the alertmanager\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+          description = "{{ $labels.instance }}: Prometheus is not connected to any Alertmanager";
         };
 
         prometheus_rule_evaluation_failures = {
           condition = "increase(prometheus_rule_evaluation_failures_total[3m]) > 0";
-          description = "Prometheus encountered {{ $value }} rule evaluation failures, leading to potentially ignored alerts.\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+          description = ''{{ $labels.instance }}: Prometheus had {{ $value | printf "%.0f" }} rule evaluation failures in the last 3 minutes, alerts may be missed'';
         };
 
         prometheus_template_expansion_failures = {
           condition = "increase(prometheus_template_text_expansion_failures_total[3m]) > 0";
           time = "0m";
-          description = "Prometheus encountered {{ $value }} template text expansion failures\n  VALUE = {{ $value }}\n  LABELS = {{ $labels }}";
+          description = ''{{ $labels.instance }}: Prometheus had {{ $value | printf "%.0f" }} template expansion failures in the last 3 minutes'';
         };
       };
 

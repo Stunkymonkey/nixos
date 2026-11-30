@@ -30,7 +30,7 @@ in
               description = ''
                 Loki alert message.
               '';
-              example = "Prometheus encountered value {{ $value }} with {{ $labels }}";
+              example = "{{ $labels.instance }}: Prometheus encountered value {{ $value }}";
             };
             labels = lib.mkOption {
               type = lib.types.nullOr (lib.types.attrsOf lib.types.str);
