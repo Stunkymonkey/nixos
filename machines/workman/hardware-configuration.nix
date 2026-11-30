@@ -3,8 +3,13 @@
   ...
 }:
 {
-  services.power-profiles-daemon.enable = true;
-  services.tlp.enable = false;
+  services = {
+    power-profiles-daemon.enable = true;
+    tlp.enable = false;
+
+    # power button is also the fingerprint reader
+    logind.settings.Login.HandlePowerKey = "suspend";
+  };
 
   systemd.services.audio-off = {
     description = "Mute audio before suspend";
