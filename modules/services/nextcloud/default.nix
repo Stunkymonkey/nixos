@@ -47,7 +47,6 @@ in
         package = pkgs.nextcloud35;
         hostName = "cloud.${domain}";
         maxUploadSize = cfg.maxSize;
-        autoUpdateApps.enable = true;
         settings = {
           inherit (cfg) default_phone_region;
           overwriteprotocol = "https"; # nginx only allows SSL
