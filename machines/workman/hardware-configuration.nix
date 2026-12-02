@@ -42,6 +42,7 @@
       gpuFlavor = "amd";
     };
     id-card.enable = true;
+    logitech.enable = true;
     monitor.enable = true;
     sound.enable = true;
     thunderbolt.enable = true;
