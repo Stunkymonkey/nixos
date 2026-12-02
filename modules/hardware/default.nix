@@ -12,6 +12,7 @@
     ./graphics
     ./id-card
     ./keychron
+    ./logitech
     ./monitor
     ./sound
     ./thunderbolt
