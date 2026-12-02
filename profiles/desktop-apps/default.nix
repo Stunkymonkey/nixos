@@ -35,7 +35,6 @@ in
       rhythmbox
       telegram-desktop
       thunderbird
-      vlc
       zathura
       zeal
       # terminal
@@ -50,6 +49,7 @@ in
         enable = true;
         nativeMessagingHosts.packages = [ pkgs.keepassxc ];
       };
+      vlc.enable = true;
       wayvnc.enable = true;
       wireshark = {
         enable = true;
