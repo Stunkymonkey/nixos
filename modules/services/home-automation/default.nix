@@ -95,13 +95,6 @@ in
             external_url = "https://automation.${domain}";
             internal_url = "http://localhost:${toString port}";
           };
-          http = {
-            use_x_forwarded_for = true;
-            trusted_proxies = [
-              "127.0.0.1"
-              "::1"
-            ];
-          };
           prometheus.requires_auth = false;
         };
 
