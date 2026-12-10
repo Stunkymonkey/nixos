@@ -31,13 +31,15 @@ in
           discord
           gamemode
           mangohud
-          moonlight-qt # steam-link stream
           SDL
           SDL2
           steam
           wine
           winetricks
         ];
+
+        # steam-link stream
+        programs.moonlight-qt.enable = true;
 
         programs.steam = {
           enable = true;
