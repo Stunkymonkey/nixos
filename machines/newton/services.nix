@@ -18,6 +18,7 @@ in
     "git/password" = {
       owner = config.users.users.forgejo.name;
     };
+    "forgejo/runner" = { };
     "nextcloud-exporter/password" = {
       owner = config.users.users.nextcloud-exporter.name;
     };
@@ -97,6 +98,11 @@ in
     git = {
       enable = true;
       passwordFile = secrets."git/password".path;
+      runner = {
+        enable = true;
+        uuid = "ebec0b33-1c67-4eca-bc58-64ec4cd8dc00";
+        tokenFile = secrets."forgejo/runner".path;
+      };
     };
     # collaborative markdown editor
     hedgedoc = {

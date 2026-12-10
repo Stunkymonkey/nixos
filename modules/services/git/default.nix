@@ -20,6 +20,22 @@ in
         Path to a file containing the admin's password.
       '';
     };
+
+    runner = {
+      enable = lib.mkEnableOption "Forgejo Actions runner";
+
+      uuid = lib.mkOption {
+        type = lib.types.str;
+        example = "c9e50be9-a7c3-4aee-ba35-624c4ff8c519";
+        description = "UUID of the runner as registered in Forgejo.";
+      };
+
+      tokenFile = lib.mkOption {
+        type = lib.types.path;
+        example = "/run/secrets/forgejo/runner";
+        description = "Path to a file containing the runner's token.";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -54,6 +70,22 @@ in
           metrics.ENABLED = config.services.prometheus.enable;
         };
         lfs.enable = true;
+      };
+
+      forgejo-runner.instances.default = lib.mkIf cfg.runner.enable {
+        enable = true;
+        settings = {
+          server.connections.default = {
+            url = config.services.forgejo.settings.server.ROOT_URL;
+            inherit (cfg.runner) uuid;
+            token = null;
+          };
+          runner.labels = [
+            "debian-latest:docker://node:current"
+            "ubuntu-latest:docker://node:current"
+          ];
+        };
+        secrets.server.connections.default.token_url = cfg.runner.tokenFile;
       };
 
       prometheus = {
