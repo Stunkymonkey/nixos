@@ -17,12 +17,15 @@ in
     services.bentopdf = {
       enable = true;
       inherit domain;
-      caddy = {
-        enable = true;
-        virtualHost.extraConfig = lib.mkAfter ''
-          import common
-        '';
-      };
+      caddy.enable = true;
+    };
+
+    # bentopdf's virtualHost option is mkDefault and gets overridden
+    services.caddy.virtualHosts.${domain} = {
+      useACMEHost = config.networking.domain;
+      extraConfig = lib.mkAfter ''
+        import common
+      '';
     };
 
     webapps.apps.pdf-toolkit = {
