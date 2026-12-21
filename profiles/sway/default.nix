@@ -59,6 +59,7 @@ in
           slurp
           swayidle
           swaylock
+          voxtype-onnx
           wdisplays
           wezterm
           wf-recorder
