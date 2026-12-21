@@ -21,7 +21,7 @@ in
       nix-update
       nixfmt
       nixpkgs-hammering
-      nixpkgs-review
+      unstable.nixpkgs-review
       shh
     ];
   };
