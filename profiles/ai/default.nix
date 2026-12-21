@@ -16,6 +16,7 @@ in
     environment.systemPackages = with pkgs; [
       unstable.claude-code
       unstable.opencode
+      unstable.pi-coding-agent
       github-cli
       glab
     ];
