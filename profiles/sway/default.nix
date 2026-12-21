@@ -52,6 +52,7 @@ in
           cliphist
           dmenu
           gammastep
+          ghostty
           grim
           i3status-rust
           mako
