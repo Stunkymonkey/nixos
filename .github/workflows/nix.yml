@@ -8,14 +8,14 @@ on:
 jobs:
   build:
     name: Build Nix targets
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
       - name: Git checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install Nix
-        uses: cachix/install-nix-action@v30
+        uses: cachix/install-nix-action@v32
       - name: Check Nix flake inputs
-        uses: DeterminateSystems/flake-checker-action@v9
+        uses: DeterminateSystems/flake-checker-action@v14
         with:
           ignore-missing-flake-lock: false
           fail-mode: true
